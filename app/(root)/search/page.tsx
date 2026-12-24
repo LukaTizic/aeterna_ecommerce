@@ -1,12 +1,12 @@
 import ProductCard from "@/components/shared/product/product-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import Pagination from "@/components/shared/pagination";
 import {
   getAllProducts,
   getAllCategories,
 } from "@/lib/actions/product.actions";
 import Link from "next/link";
-import { title } from "process";
 import React from "react";
 
 const prices = [
@@ -97,21 +97,19 @@ const SearchPage = async (props: {
     p, // price
     s, // sort
     r, // rating
-    pg, // page
   }: {
     c?: string;
     p?: string;
     s?: string;
     r?: string;
-    pg?: string;
   }) => {
-    const params = { query, category, price, rating, sort, page };
+    // Changing a filter or the sort always goes back to page 1
+    const params = { query, category, price, rating, sort, page: "1" };
 
     if (c) params.category = c;
     if (p) params.price = p;
     if (s) params.sort = s;
     if (r) params.rating = r;
-    if (pg) params.page = pg;
 
     return `/search?${new URLSearchParams(params).toString()}`;
   };
@@ -122,7 +120,7 @@ const SearchPage = async (props: {
     price,
     rating,
     sort,
-    page: Number(page),
+    page: Number(page) || 1,
   });
 
   const categories = await getAllCategories();
@@ -213,28 +211,28 @@ const SearchPage = async (props: {
         </div>
       </div>
       <div className="md:col-span-4 space-y-4">
-        <div className=" hidden lg:flex-between  lg:flex-row my-4">
+        <div className="my-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-2 flex-wrap">
             {query !== "all" && query !== "" && (
-              <Badge className="bg-gray-600 text-white">
+              <Badge variant="secondary">
                 Query:{" "}
                 <span className="text-primary pl-1 capitalize">{query}</span>.
               </Badge>
             )}
             {category !== "all" && category !== "" && (
-              <Badge className="bg-gray-600 text-white">
+              <Badge variant="secondary">
                 Category:{" "}
                 <span className="text-primary pl-1 ">{category}</span>
               </Badge>
             )}
             {price !== "all" && (
-              <Badge className="bg-gray-600 text-white">
+              <Badge variant="secondary">
                 Price:{" "}
                 <span className="pl-1 font-bold text-primary">{price}€</span>
               </Badge>
             )}
             {rating !== "all" && (
-              <Badge className="bg-gray-600 text-white">
+              <Badge variant="secondary">
                 Rating:{" "}
                 <span className="px-1 font-bold text-primary">{rating} ★</span>
                 & up
@@ -254,9 +252,8 @@ const SearchPage = async (props: {
             {sortOrders.map((s) => (
               <Link key={s} href={getFilterUrl({ s })}>
                 <Badge
-                  className={`mx-1 bg-gray-600 text-white ${
-                    sort === s ? "font-bold text-primary " : ""
-                  }`}
+                  variant={sort === s ? "default" : "secondary"}
+                  className="mx-1"
                 >
                   {" "}
                   {s}
@@ -272,6 +269,9 @@ const SearchPage = async (props: {
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
+        {products.totalPages > 1 && (
+          <Pagination page={Number(page) || 1} totalPages={products.totalPages} />
+        )}
       </div>
     </div>
   );

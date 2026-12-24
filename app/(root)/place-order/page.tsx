@@ -89,7 +89,7 @@ const PlaceOrderPage = async () => {
                     <TableRow key={item.slug}>
                       <TableCell>
                         <Link
-                          href={`/product/{item.slug}`}
+                          href={`/product/${item.slug}`}
                           className="flex items-center"
                         >
                           <Image
@@ -105,7 +105,7 @@ const PlaceOrderPage = async () => {
                         <span className="px-2">{item.qty}</span>
                       </TableCell>
                       <TableCell>
-                        <span className="px-2">${item.price}</span>
+                        <span className="px-2">{formatCurrency(item.price)}</span>
                       </TableCell>
                     </TableRow>
                   ))}
