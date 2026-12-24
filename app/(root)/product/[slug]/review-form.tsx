@@ -116,6 +116,7 @@ const ReviewForm = ({
                     <FormControl>
                       <Input placeholder="Enter Title" {...field} />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -128,6 +129,7 @@ const ReviewForm = ({
                     <FormControl>
                       <Textarea placeholder="Enter Description" {...field} />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />{" "}

@@ -89,7 +89,11 @@ const SignUpForm = () => {
         )}
         <div className="text-sm text-center text-muted-foreground">
           Already have an account?{" "}
-          <Link href="/sign-in" target="_self" className="link text-primary">
+          <Link
+            href={`/sign-in?callbackUrl=${encodeURIComponent(callBackUrl)}`}
+            target="_self"
+            className="link text-primary"
+          >
             Sign In
           </Link>
         </div>

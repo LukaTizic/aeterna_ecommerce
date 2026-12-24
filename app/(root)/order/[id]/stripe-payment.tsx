@@ -10,7 +10,10 @@ import {
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/utils";
-import { SERVER_URL } from "@/lib/constants";
+
+const stripePromise = loadStripe(
+  process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string
+);
 
 const StripePayment = ({
   priceInCents,
@@ -21,10 +24,6 @@ const StripePayment = ({
   orderId: string;
   clientSecret: string;
 }) => {
-  const stripePromise = loadStripe(
-    process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string
-  );
-
   const { theme, systemTheme } = useTheme();
 
   // Stripe Form Component
@@ -47,7 +46,7 @@ const StripePayment = ({
         .confirmPayment({
           elements,
           confirmParams: {
-            return_url: `${SERVER_URL}/order/${orderId}/stripe-payment-success`,
+            return_url: `${window.location.origin}/order/${orderId}/stripe-payment-success`,
           },
         })
         .then(({ error }) => {

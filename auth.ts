@@ -9,10 +9,7 @@ import { authConfig } from "./auth.config";
 import { compareSync } from "bcrypt-ts-edge";
 
 export const config = {
-  pages: {
-    signIn: "/sign-in",
-    error: "/sign-in",
-  },
+  pages: authConfig.pages,
   session: {
     strategy: "jwt" as const,
     maxAge: 30 * 24 * 60 * 60, // 30 days

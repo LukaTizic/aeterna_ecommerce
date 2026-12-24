@@ -55,35 +55,32 @@ const UserButton = async () => {
               </div>
             </div>
           </DropdownMenuLabel>
-          <DropdownMenuItem>
-            <Link href="/user/profile" className="w-full">
+          <DropdownMenuItem asChild>
+            <Link href="/user/profile" className="w-full cursor-pointer">
               User Profile
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>
-            <Link href="/user/orders" className="w-full">
+          <DropdownMenuItem asChild>
+            <Link href="/user/orders" className="w-full cursor-pointer">
               Order History
             </Link>
           </DropdownMenuItem>
 
           {session?.user?.role === "admin" && (
-            <DropdownMenuItem>
-              <Link href="/admin/overview" className="w-full">
+            <DropdownMenuItem asChild>
+              <Link href="/admin/overview" className="w-full cursor-pointer">
                 Admin
               </Link>
             </DropdownMenuItem>
           )}
 
-          <DropdownMenuItem className="p-0 mb-1">
-            <form action={signOutUser} className="w-full">
-              <Button
-                className="w-full py-4 px-2 h-4 justify-start"
-                variant="ghost"
-              >
+          <form action={signOutUser}>
+            <DropdownMenuItem asChild>
+              <button type="submit" className="w-full cursor-pointer">
                 Sign Out
-              </Button>
-            </form>
-          </DropdownMenuItem>
+              </button>
+            </DropdownMenuItem>
+          </form>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
